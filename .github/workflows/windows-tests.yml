@@ -17,9 +17,7 @@ jobs:
     steps:
       - name: tar tests
         run: |
-          with.exe tar
           Get-Command tar
-          with.exe tar.exe
           Get-Command tar.exe
 
 
