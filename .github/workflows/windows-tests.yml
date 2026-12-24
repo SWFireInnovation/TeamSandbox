@@ -17,9 +17,9 @@ jobs:
     steps:
       - name: tar tests
         run: |
-          echo with tar
-          echo Get-Command tar
-          echo with tar.exe
-          echo Get-Command tar.exe
+          with tar
+          Get-Command tar
+          with tar.exe
+          Get-Command tar.exe
 
 
