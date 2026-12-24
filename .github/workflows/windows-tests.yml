@@ -1,0 +1,25 @@
+name: Windows-Tests
+on:
+  # Run on any closed pull request merged to main
+  push:
+  pull_request:
+  # allow manual triggers for testing and debug.
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  windows-testing:
+    name: Test Windows runner options
+    runs-on: windows-latest
+
+    steps:
+      - name: tar tests
+        run: |
+          echo with tar
+          echo Get-Command tar
+          echo with tar.exe
+          echo Get-Command tar.exe
+
+
