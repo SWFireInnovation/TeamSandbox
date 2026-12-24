@@ -15,11 +15,16 @@ jobs:
     runs-on: windows-latest
 
     steps:
-      - name: tar tests
-        run: |
-          echo with tar
-          echo Get-Command tar
-          echo with tar.exe
-          echo Get-Command tar.exe
+      - name: Checkout repo
+        uses: actions/checkout@v7
+      
+      - name: Setup Node
+        uses: actions/setup-node@v7
+        with:
+          node-version: 26
+          cache: npm
+
+      - name: Test r-install-portable
+        run: node ./r-install-portable.js installR
 
 
