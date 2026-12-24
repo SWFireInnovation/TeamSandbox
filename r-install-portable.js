@@ -36,7 +36,7 @@ function moveContentsUp(srcDir, destDir, { skip = new Set() } = {}) {
   }
 }
 
-function getRversion ( { renv_lock_file = "../shiny/renv.lock" } = {}) {
+function getRversion ( { renv_lock_file = "./renv.lock" } = {}) {
     const renv_lock_path = path.resolve(renv_lock_file);
     const renv_lock = JSON.parse(fs.readFileSync(renv_lock_path, "utf8"));
     return renv_lock.R.Version;
@@ -130,7 +130,7 @@ async function installLinux(rVersion) {
   rm(tarball);
 }
 
-async function installR({r_dir = "r-portable", renv_lock_file = "../shiny/renv.lock"} = {}) {
+async function installR({r_dir = "r-portable", renv_lock_file = "./renv.lock"} = {}) {
   const rVersion = getRversion({ renv_lock_file });
 
   const electron_cwd = process.cwd();
@@ -163,7 +163,7 @@ async function installR({r_dir = "r-portable", renv_lock_file = "../shiny/renv.l
 if (require.main === module) {
   installR({
     r_dir: path.resolve(__dirname, "..", "r-portable"),
-    renv_lock_file: path.resolve(__dirname, "../../shiny/renv.lock"),
+    renv_lock_file: path.resolve(__dirname, "./renv.lock"),
   }).catch((err) => {
     console.error(err);
     process.exit(1);
