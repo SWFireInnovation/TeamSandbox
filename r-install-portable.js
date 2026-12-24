@@ -91,10 +91,13 @@ async function installWindows(rVersion) {
       innoZip
     );
     fs.mkdirSync(innoDir, { recursive: true });
+    const env = { ...process.env };
+    delete env.PSModulePath;
     // exec*Sync() runs cmd.exe, to run powershell commands, pws.exe must be called
     execFileSync(`Expand-Archive -LiteralPath '${innoZip}' -DestinationPath '${innoDir}' -Force -ErrorAction Stop`, {
       shell: "powershell.exe",
-      stdio: "inherit" }
+      stdio: "inherit",
+      env,}
     );
     rm(innoZip);
 
